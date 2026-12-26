@@ -3,13 +3,13 @@ name: Build NEXFIX CLUB APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
 
 permissions:
   contents: read
 
 jobs:
-  build-android:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -27,13 +27,16 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Install dependencies
+      - name: Generate Android project files
+        run: flutter create --platforms=android --project-name=nexfix_club .
+
+      - name: Get dependencies
         run: flutter pub get
 
       - name: Build release APK
         run: flutter build apk --release
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NEXFIX-CLUB-Android-APK
